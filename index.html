@@ -453,7 +453,7 @@ dialog h2{font: bold 26px var(--serif);letter-spacing:4px}
         <button type="button" class="btn ghost" id="openSave">存档 / 账号</button>
       </div>
       <div class="level-grid" id="level-grid"></div>
-      <div class="btn-row"><button id="inspectHorde" class="btn">丧尸档案</button><button class="btn ghost" onclick="document.getElementById('book').showModal()">机械图鉴</button><button class="btn ghost" onclick="prizePage=0;openPrizePreview()">奖励预览</button><button class="btn ghost" onclick="document.getElementById('guide').showModal()">防守指南</button><button id="openSettings" class="btn ghost">⚙ 设置</button></div>
+      <div class="btn-row"><button id="inspectHorde" class="btn">丧尸档案</button><button class="btn ghost" onclick="document.getElementById('book').showModal()">机械图鉴</button><button class="btn ghost" onclick="prizePage=0;openPrizePreview()">奖励预览</button><button class="btn ghost" onclick="document.getElementById('guide').showModal()">防守指南</button><button id="openSettings" class="btn ghost">⚙ 设置</button><button id="exitGame" class="btn ghost">🚪 退出游戏</button></div>
 <dialog id="settings" aria-labelledby="settingsTitle">
   <header class="settings-heading"><h2 id="settingsTitle">设置</h2><button type="button" class="dialog-close" id="closeSettings" aria-label="关闭设置">×</button></header>
   <div class="setting-block">
@@ -3827,6 +3827,8 @@ function metaBind() {
   });
   document.getElementById("openUpgrades").addEventListener("click", () => { metaRenderShop(); document.getElementById("upgradeDlg").showModal(); });
   document.getElementById("openSave").addEventListener("click", () => metaOpenSave(false));
+  const exitBtn = document.getElementById("exitGame");
+  if (exitBtn) exitBtn.addEventListener("click", () => { metaShowGate(); toast("已退出到初始界面"); });
   document.getElementById("save-chip").addEventListener("click", () => { if (profile) metaOpenSave(false); });
   document.getElementById("copy-code-btn").addEventListener("click", () => { if (profile) metaCopy(profile.code, document.getElementById("save-msg")); });
   document.getElementById("import-other-btn").addEventListener("click", () => {
